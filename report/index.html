@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1F4B">
+<title>تقرير زيارة | كول بوينت</title>
+<style>
+:root{--navy:#0F1F4B;--blue:#1E3A8A;--accent:#2563EB;--sky:#38BDF8;--ice:#e8f1ff;--muted:#526173;--line:#dbe4ee;--wa:#1fa855;--bg:#f3f6fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;font-size:16px;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header svg{width:34px;height:34px;flex:none}
+header b{font-size:18px;display:block}
+header small{opacity:.8;font-size:13px}
+main{max-width:560px;margin:0 auto;padding:12px 12px 120px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.card h2{font-size:16px;margin:0 0 10px;color:var(--blue)}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+label .opt{font-weight:400;color:var(--muted);font-size:12px}
+input,select,textarea{width:100%;font:inherit;color:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);border-color:var(--sky)}
+textarea{min-height:76px;resize:vertical}
+.ltr{direction:ltr;text-align:right}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:500;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#fff;cursor:pointer}
+.chips input{width:auto;margin:0;accent-color:var(--accent)}
+.chips label:has(input:checked){background:var(--ice);border-color:var(--accent);color:var(--blue)}
+.unit{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.unit select{flex:2}.unit input{flex:1;text-align:center}
+.unit button{flex:none;width:42px;height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:20px;color:#b42318}
+.add{border:1px dashed var(--accent);background:var(--ice);color:var(--blue);border-radius:10px;padding:10px;width:100%;font:inherit;font-weight:600}
+.err{color:#b42318;font-size:13px;margin-top:4px;display:none}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;z-index:5}
+.bar button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 10px}
+#send{background:var(--wa);color:#fff;flex:2;max-width:330px}
+#prev,#copy{background:var(--ice);color:var(--blue);flex:1;max-width:120px}
+#preview{white-space:pre-wrap;background:#e7f7ec;border:1px solid #bfe5cb;border-radius:12px;padding:12px;font-size:14px;display:none}
+#reset{display:block;margin:6px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:14px}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;display:none;z-index:6}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="8 12 182 176" aria-hidden="true"><path d="M142.84 152.02A70 70 0 0 1 52.90 155.16" fill="none" stroke="#38BDF8" stroke-width="30"/><path d="M43.98 146.84A70 70 0 0 1 43.98 53.16" fill="none" stroke="#9CC9FF" stroke-width="30"/><path d="M52.90 44.84A70 70 0 0 1 142.84 47.98" fill="none" stroke="#FFFFFF" stroke-width="30"/><circle cx="166" cy="100" r="19" fill="#38BDF8"/></svg>
+<div><b>تقرير زيارة</b><small>كول بوينت للتكييف والتبريد</small></div>
+</header>
+<main>
+<form id="f" autocomplete="off" onsubmit="return false">
+<div class="card">
+<h2>العميل</h2>
+<label for="client">اسم العميل أو المنشأة</label>
+<input id="client" required placeholder="مثال: مطعم الريف">
+<div class="err" id="e-client">اكتب اسم العميل</div>
+<label for="phone">رقم واتساب العميل</label>
+<input id="phone" class="ltr" type="tel" inputmode="tel" placeholder="05XXXXXXXX">
+<div class="err" id="e-phone">الرقم لازم يكون سعودي يبدأ بـ 05 (10 أرقام)</div>
+<label for="place">الموقع أو الفرع <span class="opt">(اختياري)</span></label>
+<input id="place" placeholder="مثال: فرع صامطة، حي القفل">
+</div>
+
+<div class="card">
+<h2>الزيارة</h2>
+<div class="row">
+<div><label for="date">التاريخ</label><input id="date" type="date"></div>
+<div><label for="time">الوقت</label><input id="time" type="time"></div>
+</div>
+<label for="tech">اسم الفني</label>
+<input id="tech" placeholder="اسمك">
+<label>نوع الزيارة</label>
+<div class="chips" id="vtype">
+<label><input type="radio" name="vt" value="زيارة صيانة دورية (عقد)" checked>صيانة دورية (عقد)</label>
+<label><input type="radio" name="vt" value="تصليح عطل">تصليح عطل</label>
+<label><input type="radio" name="vt" value="غسيل وتنظيف">غسيل وتنظيف</label>
+<label><input type="radio" name="vt" value="تركيب">تركيب</label>
+<label><input type="radio" name="vt" value="تعبئة فريون">تعبئة فريون</label>
+<label><input type="radio" name="vt" value="كشف وفحص">كشف وفحص</label>
+</div>
+</div>
+
+<div class="card">
+<h2>الأجهزة اللي اشتغلت عليها</h2>
+<div id="units"></div>
+<button type="button" class="add" id="addUnit">+ إضافة نوع جهاز</button>
+</div>
+
+<div class="card">
+<h2>الشغل اللي اتعمل</h2>
+<div class="chips" id="work">
+<label><input type="checkbox" value="غسيل الفلاتر">غسيل الفلاتر</label>
+<label><input type="checkbox" value="غسيل كامل للوحدة الداخلية">غسيل الوحدة الداخلية</label>
+<label><input type="checkbox" value="تنظيف الوحدة الخارجية">تنظيف الوحدة الخارجية</label>
+<label><input type="checkbox" value="فحص ضغط الفريون">فحص الفريون</label>
+<label><input type="checkbox" value="تعبئة فريون">تعبئة فريون</label>
+<label><input type="checkbox" value="تنظيف مجرى التصريف">تنظيف التصريف</label>
+<label><input type="checkbox" value="فحص الكهرباء والتوصيلات">فحص الكهرباء</label>
+<label><input type="checkbox" value="فحص الكمبروسر والمراوح">فحص الكمبروسر والمراوح</label>
+<label><input type="checkbox" value="قياس برودة الهواء الخارج">قياس البرودة</label>
+<label><input type="checkbox" value="إصلاح عطل">إصلاح عطل</label>
+</div>
+<label for="workMore">تفاصيل إضافية <span class="opt">(اختياري)</span></label>
+<textarea id="workMore" placeholder="مثال: تم إصلاح تسريب في وصلة النحاس للمكيف رقم 2"></textarea>
+<label for="parts">القطع اللي اتغيرت <span class="opt">(اختياري)</span></label>
+<textarea id="parts" placeholder="مثال: كابستر 35 مايكرو للمكيف رقم 1"></textarea>
+</div>
+
+<div class="card">
+<h2>بعد الزيارة</h2>
+<label>حالة الأجهزة</label>
+<div class="chips" id="cond">
+<label><input type="radio" name="cd" value="ممتازة وتعمل بكفاءة" checked>ممتازة</label>
+<label><input type="radio" name="cd" value="جيدة">جيدة</label>
+<label><input type="radio" name="cd" value="تحتاج متابعة">تحتاج متابعة</label>
+<label><input type="radio" name="cd" value="تحتاج قطعة غيار">تحتاج قطعة غيار</label>
+</div>
+<label for="notes">ملاحظات وتوصيات للعميل <span class="opt">(اختياري)</span></label>
+<textarea id="notes" placeholder="مثال: ننصح بتغيير فلتر المكيف رقم 3 في الزيارة القادمة"></textarea>
+<label for="next">موعد الزيارة الجاية <span class="opt">(اختياري)</span></label>
+<input id="next" type="date">
+</div>
+
+<div id="preview"></div>
+<button type="button" id="reset">تقرير جديد</button>
+</form>
+</main>
+
+<div class="bar">
+<button type="button" id="prev">معاينة</button>
+<button type="button" id="copy">نسخ</button>
+<button type="button" id="send">إرسال للعميل واتساب</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<template id="unitT">
+<div class="unit">
+<select>
+<option>مكيف سبليت</option><option>مكيف شباك</option><option>مكيف دولابي</option><option>مكيف كاسيت / مخفي</option><option>مكيف مركزي</option><option>ثلاجة منزلية</option><option>ثلاجة عرض تجارية</option><option>غرفة تبريد</option><option>فريزر</option>
+</select>
+<input type="number" min="1" value="1" inputmode="numeric" aria-label="العدد">
+<button type="button" aria-label="حذف">×</button>
+</div>
+</template>
+
+<script>
+const $=id=>document.getElementById(id);
+const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const CENTER="كول بوينت للتكييف والتبريد",CENTER_PHONE="058 121 7666",SITE="cooolpoint.github.io";
+const pad=n=>String(n).padStart(2,"0");
+
+function addUnit(){const n=$("unitT").content.firstElementChild.cloneNode(true);n.querySelector("button").onclick=()=>n.remove();$("units").appendChild(n)}
+function setNow(){const d=new Date();$("date").value=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());$("time").value=pad(d.getHours())+":"+pad(d.getMinutes())}
+function fmtDate(v){if(!v)return"";const[y,m,d]=v.split("-").map(Number);const dt=new Date(y,m-1,d);return DAYS[dt.getDay()]+" "+pad(d)+"/"+pad(m)+"/"+y}
+function fmtTime(v){if(!v)return"";let[h,mi]=v.split(":").map(Number);const s=h<12?"ص":"م";h=h%12||12;return h+":"+pad(mi)+" "+s}
+function intlPhone(raw){let p=(raw||"").replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g,"");if(p.startsWith("00"))p=p.slice(2);if(p.startsWith("966"))p=p.slice(3);if(p.startsWith("0"))p=p.slice(1);return /^5\d{8}$/.test(p)?"966"+p:null}
+function reportNo(){const d=$("date").value.replace(/-/g,"").slice(2)||"000000";const t=($("time").value||"00:00").replace(":","");return"CP-"+d+"-"+t}
+function lines(txt){return txt.split(/\n+/).map(s=>s.trim()).filter(Boolean)}
+
+function buildReport(){
+ const L=[];
+ L.push("*تقرير زيارة | "+CENTER+"*");
+ L.push("رقم التقرير: "+reportNo());
+ L.push("");
+ L.push("*العميل:* "+$("client").value.trim());
+ if($("place").value.trim())L.push("*الموقع:* "+$("place").value.trim());
+ L.push("*التاريخ:* "+fmtDate($("date").value)+($("time").value?" - "+fmtTime($("time").value):""));
+ if($("tech").value.trim())L.push("*الفني:* "+$("tech").value.trim());
+ L.push("*نوع الزيارة:* "+document.querySelector('input[name=vt]:checked').value);
+ const units=[...document.querySelectorAll("#units .unit")].map(u=>[u.querySelector("select").value,parseInt(u.querySelector("input").value)||1]);
+ if(units.length){L.push("");L.push("*الأجهزة:*");units.forEach(([t,n])=>L.push("• "+t+" × "+n))}
+ const work=[...document.querySelectorAll("#work input:checked")].map(i=>i.value).concat(lines($("workMore").value));
+ if(work.length){L.push("");L.push("*الأعمال المنفذة:*");work.forEach(w=>L.push("• "+w))}
+ const parts=lines($("parts").value);
+ if(parts.length){L.push("");L.push("*القطع المستبدلة:*");parts.forEach(p=>L.push("• "+p))}
+ L.push("");
+ L.push("*حالة الأجهزة بعد الزيارة:* "+document.querySelector('input[name=cd]:checked').value);
+ const notes=lines($("notes").value);
+ if(notes.length){L.push("*ملاحظات وتوصيات:*");notes.forEach(n=>L.push("• "+n))}
+ if($("next").value)L.push("*الزيارة القادمة:* "+fmtDate($("next").value));
+ L.push("");
+ L.push("شكرًا لثقتكم في كول بوينت.");
+ L.push("لأي ملاحظة أو طلب صيانة: "+CENTER_PHONE+" (اتصال وواتساب)");
+ L.push(SITE);
+ return L.join("\n");
+}
+
+function check(needPhone){
+ let ok=true;
+ const c=$("client").value.trim();$("e-client").style.display=c?"none":"block";if(!c)ok=false;
+ if(needPhone){const p=intlPhone($("phone").value);$("e-phone").style.display=p?"none":"block";if(!p)ok=false}
+ if(!ok){const e=document.querySelector('.err[style*="block"]');e&&e.previousElementSibling.focus()}
+ return ok;
+}
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2200)}
+
+$("addUnit").onclick=addUnit;
+$("prev").onclick=()=>{if(!check(false))return;const p=$("preview");p.textContent=buildReport();p.style.display="block";p.scrollIntoView({behavior:"smooth"})};
+$("copy").onclick=async()=>{if(!check(false))return;const t=buildReport();try{await navigator.clipboard.writeText(t);toast("تم نسخ التقرير")}catch(e){const p=$("preview");p.textContent=t;p.style.display="block";toast("انسخ التقرير من المعاينة")}};
+$("send").onclick=()=>{if(!check(true))return;try{localStorage.setItem("cp_tech",$("tech").value.trim())}catch(e){}
+ location.href="https://wa.me/"+intlPhone($("phone").value)+"?text="+encodeURIComponent(buildReport())};
+$("reset").onclick=()=>{if(!confirm("تمسح البيانات وتبدأ تقرير جديد؟"))return;const t=$("tech").value;$("f").reset();$("tech").value=t;$("units").innerHTML="";addUnit();setNow();$("preview").style.display="none";document.querySelectorAll(".err").forEach(e=>e.style.display="none");scrollTo(0,0)};
+setNow();addUnit();
+try{$("tech").value=localStorage.getItem("cp_tech")||""}catch(e){}
+</script>
+</body>
+</html>
