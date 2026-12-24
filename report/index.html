@@ -161,7 +161,7 @@ function lines(txt){return txt.split(/\n+/).map(s=>s.trim()).filter(Boolean)}
 function buildReport(){
  const L=[];
  L.push("*تقرير زيارة | "+CENTER+"*");
- L.push("رقم التقرير: "+reportNo());
+ L.push("رقم التقرير: \u200E"+reportNo()+"\u200E");
  L.push("");
  L.push("*العميل:* "+$("client").value.trim());
  if($("place").value.trim())L.push("*الموقع:* "+$("place").value.trim());
