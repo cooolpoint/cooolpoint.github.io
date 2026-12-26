@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1F4B">
+<title>بوابة العملاء | كول بوينت</title>
+<meta name="claude:search" content="نسخة تجريبية من بوابة عملاء لمركز صيانة تكييف وتبريد. العميل يدخل باسم مستخدم وكلمة مرور ويشوف عقده وأجهزته وتقارير الزيارات ويرفع طلبات صيانة، والفني يكتب التقارير، والإدارة تتابع العملاء والعقود. تصميم عربي من اليمين لليسار بألوان كحلي وأزرق.">
+<style>
+:root{--navy:#0F1F4B;--blue:#1E3A8A;--accent:#2563EB;--sky:#38BDF8;--ice:#e8f1ff;--muted:#526173;--line:#dbe4ee;--bg:#f3f6fa;--ok:#15803d;--okbg:#e6f6ec;--warn:#b45309;--warnbg:#fff4e0;--bad:#b42318;--badbg:#fdecea;--wa:#1fa855}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--navy);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;font-size:16px;line-height:1.55;min-height:100vh}
+button{font:inherit;cursor:pointer}
+a{color:var(--accent)}
+.logo{width:34px;height:34px;flex:none}
+header.top{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
+header.top b{display:block;font-size:17px}
+header.top small{opacity:.8;font-size:12.5px}
+header.top .sp{flex:1}
+header.top button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:7px 12px;font-size:14px}
+main{max-width:720px;margin:0 auto;padding:12px 12px 100px}
+.demo{background:#fff8db;border:1px solid #f1dc8b;color:#6b5300;font-size:13px;text-align:center;padding:6px 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.card h2{font-size:16px;margin:0 0 10px;color:var(--blue)}
+.card h3{font-size:15px;margin:0 0 4px}
+h1{font-size:20px;margin:8px 2px 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 2px 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:24px;color:var(--blue)}
+.stat span{color:var(--muted);font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}.p-info{background:var(--ice);color:var(--blue)}.p-mute{background:#eef1f5;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-top:1px solid var(--line);padding:11px 2px;display:flex;gap:10px;align-items:center}
+.list li:first-child{border-top:0}
+.list li .grow{flex:1;min-width:0}
+.list li small{color:var(--muted);display:block;font-size:13px}
+.list li.click{cursor:pointer}
+.list li.click:hover{background:#f8fbff}
+.bar{height:10px;background:#e6ecf3;border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--accent))}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+label .opt{font-weight:400;color:var(--muted);font-size:12px}
+input,select,textarea{width:100%;font:inherit;color:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);border-color:var(--sky)}
+textarea{min-height:80px;resize:vertical}
+.ltr{direction:ltr;text-align:right}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:500;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:#fff;cursor:pointer;font-size:14px}
+.chips input{width:auto;margin:0;accent-color:var(--accent)}
+.chips label:has(input:checked){background:var(--ice);border-color:var(--accent);color:var(--blue)}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;background:var(--accent);color:#fff}
+.btn.full{width:100%}
+.btn.ghost{background:var(--ice);color:var(--blue)}
+.btn.wa{background:var(--wa)}
+.btn.sm{padding:7px 12px;font-size:14px;border-radius:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
+nav.bottom a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:12px;padding:4px 2px;border-radius:10px}
+nav.bottom a i{display:block;font-style:normal;font-size:20px;line-height:1.2}
+nav.bottom a.on{color:var(--accent);background:var(--ice);font-weight:700}
+.login{max-width:420px;margin:0 auto;padding:28px 16px}
+.login .brand{text-align:center;margin:10px 0 18px}
+.login .brand svg{width:64px;height:64px}
+.login .brand h1{margin:8px 0 0}
+.err{color:var(--bad);font-size:14px;margin-top:8px;min-height:20px}
+.demoacc{background:#fff;border:1px dashed var(--accent);border-radius:14px;padding:12px;margin-top:16px;font-size:14px}
+.demoacc button{margin:4px 0 0 6px}
+.empty{color:var(--muted);text-align:center;padding:18px 6px;font-size:14px}
+.rep{white-space:pre-wrap;font-size:14.5px}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;display:none;z-index:30;max-width:90vw;text-align:center}
+.unit-ic{width:40px;height:40px;border-radius:12px;background:var(--ice);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.back{background:none;border:0;color:var(--accent);padding:4px 2px;font-size:15px}
+.tl{border-right:2px solid var(--line);margin-right:6px;padding-right:14px}
+.tl div{position:relative;margin:0 0 10px;font-size:14px}
+.tl div:before{content:"";position:absolute;right:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.tl div.on:before{background:var(--accent)}
+.tl small{color:var(--muted)}
+.unitrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.unitrow select{flex:3}.unitrow select.st{flex:2}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:8px 6px;border-top:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;border-top:0}
+</style>
+</head>
+<body>
+<div id="app"><main><div class="card empty">جاري التحميل...</div></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<div class="toast" id="toast"></div>
+<script>
+/* ========= Cool Point client portal, first version =========
+   Demo mode: all data lives in this browser (localStorage), seeded with one demo client.
+   Live mode later: swap the DB object below for Supabase calls (schema in supabase-schema.sql). */
+/* Live backend (Supabase project coolpoint-portal). The publishable key is safe in the page: row level security decides what each login sees. */
+const SB_URL="https://hsnsqwktijlfjzeyqlbu.supabase.co",SB_KEY="sb_publishable_LxzMdKl8lD0Jh0sCd6YlaA_f4XV1bYk",EMAIL_DOMAIN="@portal.cooolpoint.local";
+const QS=new URLSearchParams(location.search);
+const LIVE=!!window.supabase&&!QS.has("demo")&&(location.hostname.endsWith("github.io")||QS.has("live"));
+const SHOW_TEST_ACCOUNTS=true; /* turn off before real clients */
+const sb=LIVE?window.supabase.createClient(SB_URL,SB_KEY):null;
+const LASTPW={};
+const CENTER="كول بوينت للتكييف والتبريد",CENTER_PHONE="058 121 7666",WA="966581217666";
+const LOGO='<svg class="logo" viewBox="8 12 182 176" aria-hidden="true"><path d="M142.84 152.02A70 70 0 0 1 52.90 155.16" fill="none" stroke="#38BDF8" stroke-width="30"/><path d="M43.98 146.84A70 70 0 0 1 43.98 53.16" fill="none" stroke="#9CC9FF" stroke-width="30"/><path d="M52.90 44.84A70 70 0 0 1 142.84 47.98" fill="none" stroke="#FFFFFF" stroke-width="30"/><circle cx="166" cy="100" r="19" fill="#38BDF8"/></svg>';
+const LOGO_C='<svg viewBox="8 12 182 176" aria-hidden="true"><path d="M142.84 152.02A70 70 0 0 1 52.90 155.16" fill="none" stroke="#38BDF8" stroke-width="30"/><path d="M43.98 146.84A70 70 0 0 1 43.98 53.16" fill="none" stroke="#2563EB" stroke-width="30"/><path d="M52.90 44.84A70 70 0 0 1 142.84 47.98" fill="none" stroke="#1E3A8A" stroke-width="30"/><circle cx="166" cy="100" r="19" fill="#38BDF8"/></svg>';
+
+const TIERS={basic:{name:"الأساسية",visits:4,deep:1,resp:"حسب الجدول",fee:"75 ريال لزيارة العطل"},
+  premium:{name:"المميزة",visits:12,deep:2,resp:"خلال 24 ساعة",fee:"زيارة العطل مجانية"},
+  full:{name:"الشاملة",visits:12,deep:4,resp:"خلال 6 ساعات بالدوام",fee:"زيارة العطل والقطع الصغيرة مشمولة"}};
+const PLANS={annual:"سنوي مقدم (خصم 5%)",quarterly:"كل 3 شهور مقدم",monthly:"شهري بعد الفاتورة"};
+const UNIT_TYPES=["مكيف سبليت","مكيف شباك","مكيف دولابي","مكيف كاسيت / مخفي","ثلاجة عرض تجارية","فريزر","غرفة تبريد"];
+const UNIT_ST={ok:["يعمل بكفاءة","p-ok"],watch:["يحتاج متابعة","p-warn"],down:["عطلان","p-bad"]};
+const REQ_ST={new:["جديد","p-info"],scheduled:["تم تحديد موعد","p-warn"],progress:["الفني في الطريق","p-warn"],done:["تم","p-ok"],cancelled:["ملغي","p-mute"]};
+const REQ_KINDS=["لا يبرد أو تبريده ضعيف","تسريب مياه","صوت عالي","لا يشتغل","ريحة","غسيل إضافي","طلب آخر"];
+const WORK=["غسيل الفلاتر","غسيل الوحدة الداخلية","تنظيف الوحدة الخارجية","فحص الفريون","تعبئة فريون","تنظيف التصريف","فحص الكهرباء","فحص الكمبروسر والمراوح","قياس البرودة","إصلاح عطل"];
+
+/* ---------- tiny helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const addDays=(iso,n)=>{const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const daysBetween=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
+const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const fd=iso=>{if(!iso)return"";const[y,m,d]=iso.slice(0,10).split("-");return d+"/"+m+"/"+y};
+const fdd=iso=>{if(!iso)return"";const dt=new Date(iso.slice(0,10)+"T12:00:00");return DAYS[dt.getDay()]+" "+fd(iso)};
+const pill=([t,c])=>`<span class="pill ${c}">${esc(t)}</span>`;
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2400)}
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+
+/* ---------- storage (demo) ---------- */
+let mem={};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}};
+const KEY="cp_portal_demo_v1";
+function seed(){
+  const t=today(),start=addDays(t,-95);
+  return {
+   users:[
+    {username:"demo",password:"1234",role:"client",client_id:"c1",name:"أ. فهد (مدير المطعم)"},
+    {username:"tech1",password:"1234",role:"tech",name:"الفني أحمد"},
+    {username:"admin",password:"1234",role:"admin",name:"مؤمن"}],
+   clients:[{id:"c1",name:"مطعم نخيل الجنوب (عميل تجريبي)",signer:"فهد محمد",phone:"0500000000",city:"صامطة",branch:"الفرع الرئيسي، صامطة"}],
+   contracts:[{id:"k1",client_id:"c1",no:"CP-K-2026-001",tier:"premium",start,end:addDays(start,364),plan:"quarterly",paid_until:addDays(start,181),units:6,amount:3150}],
+   units:[
+    {id:"u1",client_id:"c1",code:"M-01",type:"مكيف سبليت",place:"الصالة الرئيسية",brand:"جري 24 ألف",status:"ok",last:addDays(t,-12)},
+    {id:"u2",client_id:"c1",code:"M-02",type:"مكيف سبليت",place:"الصالة الرئيسية",brand:"جري 24 ألف",status:"ok",last:addDays(t,-12)},
+    {id:"u3",client_id:"c1",code:"M-03",type:"مكيف سبليت",place:"قسم العائلات",brand:"ميديا 18 ألف",status:"watch",last:addDays(t,-12)},
+    {id:"u4",client_id:"c1",code:"M-04",type:"مكيف دولابي",place:"المطبخ",brand:"زامل 48 ألف",status:"down",last:addDays(t,-12)},
+    {id:"u5",client_id:"c1",code:"F-01",type:"ثلاجة عرض تجارية",place:"الكاشير",brand:"فريجو",status:"ok",last:addDays(t,-12)},
+    {id:"u6",client_id:"c1",code:"F-02",type:"غرفة تبريد",place:"المستودع",brand:"—",status:"ok",last:addDays(t,-12)}],
+   requests:[
+    {id:"r1",no:"T-1001",client_id:"c1",unit_id:"u4",kind:"لا يبرد أو تبريده ضعيف",urgency:"urgent",desc:"مكيف المطبخ يطلع هوا حار من الصبح",status:"scheduled",created:addDays(t,-1),scheduled:t,tech:"الفني أحمد",log:[[addDays(t,-1),"تم استلام الطلب"],[addDays(t,-1),"تم تحديد موعد: اليوم"]]},
+    {id:"r2",no:"T-0998",client_id:"c1",unit_id:"u3",kind:"تسريب مياه",urgency:"normal",desc:"نقط مياه من الوحدة الداخلية",status:"done",created:addDays(t,-20),scheduled:addDays(t,-19),tech:"الفني أحمد",log:[[addDays(t,-20),"تم استلام الطلب"],[addDays(t,-19),"تم الإصلاح وإرسال التقرير"]]}],
+   reports:[
+    {id:"p1",no:"CP-"+addDays(t,-12).slice(2).replace(/-/g,"")+"-02",client_id:"c1",request_id:null,date:addDays(t,-12),tech:"الفني أحمد",vtype:"زيارة صيانة دورية (عقد)",units:[["u1","ok"],["u2","ok"],["u3","watch"],["u4","watch"],["u5","ok"],["u6","ok"]],work:["غسيل الفلاتر","فحص الفريون","تنظيف التصريف","فحص الكهرباء","قياس البرودة"],parts:"",notes:"مكيف المطبخ M-04 ضغطه أقل من الطبيعي، ننصح بمتابعته في الزيارة الجاية.",next:addDays(t,18)},
+    {id:"p2",no:"CP-R-0998",client_id:"c1",request_id:"r2",date:addDays(t,-19),tech:"الفني أحمد",vtype:"تصليح عطل",units:[["u3","ok"]],work:["تنظيف التصريف","إصلاح عطل"],parts:"",notes:"كان مجرى التصريف مسدود، اتسلك واتأكدنا مفيش تسريب.",next:""},
+    {id:"p3",no:"CP-"+addDays(t,-42).slice(2).replace(/-/g,"")+"-01",client_id:"c1",request_id:null,date:addDays(t,-42),tech:"الفني أحمد",vtype:"زيارة صيانة دورية (عقد)",units:[["u1","ok"],["u2","ok"],["u3","ok"],["u4","ok"],["u5","ok"],["u6","ok"]],work:["غسيل الوحدة الداخلية","تنظيف الوحدة الخارجية","فحص الفريون"],parts:"",notes:"",next:addDays(t,-12)}],
+   seq:{req:1001,rep:2}
+  };
+}
+let D;
+function load(){try{D=JSON.parse(store.get(KEY))}catch(e){D=null}if(!D||!D.users)D=seed();save()}
+function save(){store.set(KEY,JSON.stringify(D))}
+const DB={
+  login(u,p){u=(u||"").trim().toLowerCase();return D.users.find(x=>x.username===u&&x.password===p)||null},
+  client:id=>D.clients.find(c=>c.id===id),
+  contract:cid=>D.contracts.find(k=>k.client_id===cid),
+  units:cid=>D.units.filter(u=>u.client_id===cid),
+  unit:id=>D.units.find(u=>u.id===id),
+  requests:cid=>D.requests.filter(r=>!cid||r.client_id===cid).sort((a,b)=>b.created.localeCompare(a.created)||b.no.localeCompare(a.no)),
+  reports:cid=>D.reports.filter(r=>!cid||r.client_id===cid).sort((a,b)=>b.date.localeCompare(a.date)),
+  report:id=>D.reports.find(r=>r.id===id),
+  request:id=>D.requests.find(r=>r.id===id),
+  addRequest(r){D.seq.req++;r.id=uid("r");r.no="T-"+D.seq.req;r.created=today();r.status="new";r.log=[[today(),"تم استلام الطلب"]];D.requests.push(r);save();return r},
+  setReq(id,patch,logline){const r=DB.request(id);Object.assign(r,patch);if(logline)r.log.push([today(),logline]);save()},
+  addReport(p){D.seq.rep++;p.id=uid("p");p.no="CP-"+p.date.slice(2).replace(/-/g,"")+"-"+pad(D.seq.rep);D.reports.push(p);
+    p.units.forEach(([uid_,st])=>{const u=DB.unit(uid_);if(u){u.status=st;u.last=p.date}});
+    if(p.request_id)DB.setReq(p.request_id,{status:"done"},"تم الإصلاح وإرسال التقرير "+p.no);save();return p},
+  addClient(c,k,user){c.id=uid("c");D.clients.push(c);k.id=uid("k");k.client_id=c.id;D.contracts.push(k);user.client_id=c.id;user.role="client";D.users.push(user);save();return c},
+  addUnit(u){u.id=uid("u");u.status="ok";u.last="";D.units.push(u);save()},
+  reset(){D=seed();save()},
+  async changePassword(pw){ME.password=pw;const u=D.users.find(x=>x.username===ME.username);if(u)u.password=pw;save()}
+};
+
+/* ---------- live layer: same D shape, filled from Supabase (only what this login may see) ---------- */
+const localDate=ts=>{if(!ts)return"";const d=new Date(ts);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+function chk({data,error}){if(error)throw error;return data}
+async function loadAll(){
+  const q=t=>sb.from(t).select("*");
+  const [pr,cl,ko,un,rq,ev,rp,ru]=(await Promise.all(["profiles","clients","contracts","units","requests","request_events","reports","report_units"].map(t=>q(t)))).map(chk);
+  D={users:pr.map(x=>({username:x.username,role:x.role,client_id:x.client_id,name:x.full_name||x.username,user_id:x.user_id})),
+   clients:cl.map(x=>({id:x.id,name:x.name,signer:x.signer||"",phone:x.phone||"",city:"",branch:x.branch||""})),
+   contracts:ko.map(x=>({id:x.id,client_id:x.client_id,no:x.no,tier:x.tier,start:x.start_date,end:x.end_date,plan:x.plan,paid_until:x.paid_until||x.start_date,units:x.units_count||0,amount:+x.amount||0})),
+   units:un.sort((a,b)=>a.code.localeCompare(b.code)).map(x=>({id:x.id,client_id:x.client_id,code:x.code,type:x.type,place:x.place||"",brand:x.brand||"—",status:x.status,last:x.last_service||""})),
+   requests:rq.map(x=>({id:x.id,no:"T-"+x.no,client_id:x.client_id,unit_id:x.unit_id,kind:x.kind,urgency:x.urgency,desc:x.description||"",pref:x.preferred_time||"",status:x.status,created:localDate(x.created_at),scheduled:x.scheduled_date||"",tech:x.tech_name||"",
+     log:ev.filter(e=>e.request_id===x.id).sort((a,b)=>String(a.at||"").localeCompare(String(b.at||""))||a.id-b.id).map(e=>[localDate(e.at),e.note])})),
+   reports:rp.map(x=>({id:x.id,no:x.no,client_id:x.client_id,request_id:x.request_id,date:x.visit_date,tech:x.tech_name||"",vtype:x.visit_type||"",units:ru.filter(r=>r.report_id===x.id).map(r=>[r.unit_id,r.status]),work:x.work||[],parts:x.parts||"",notes:x.notes||"",next:x.next_visit||""})),
+   seq:{}};
+}
+if(LIVE)Object.assign(DB,{
+  async login(u,p){u=(u||"").trim().toLowerCase();if(!/^[a-z0-9._-]+$/.test(u))return null;
+    const {data,error}=await sb.auth.signInWithPassword({email:u+EMAIL_DOMAIN,password:p});if(error||!data.user)return null;return await whoami(data.user.id)},
+  async addRequest(r){const row=chk(await sb.from("requests").insert({client_id:r.client_id,unit_id:r.unit_id||null,kind:r.kind,urgency:r.urgency,description:r.desc||null,preferred_time:r.pref||null}).select().single());await loadAll();return DB.request(row.id)},
+  async setReq(id,patch,logline){const m={};if("status"in patch)m.status=patch.status;if("scheduled"in patch)m.scheduled_date=patch.scheduled||null;if("tech"in patch)m.tech_name=patch.tech||null;
+    chk(await sb.from("requests").update(m).eq("id",id));if(logline)chk(await sb.from("request_events").insert({request_id:id,note:logline}));await loadAll()},
+  async addReport(p){const r=chk(await sb.rpc("save_report",{p:{client_id:p.client_id,request_id:p.request_id||"",date:p.date,vtype:p.vtype,units:p.units,work:p.work,parts:p.parts,notes:p.notes,next:p.next||""}}));await loadAll();return DB.report(r.id)},
+  async addClient(c,k,user){const row=chk(await sb.from("clients").insert({name:c.name,signer:c.signer,phone:c.phone,branch:c.branch}).select().single());
+    chk(await sb.from("contracts").insert({client_id:row.id,no:k.no,tier:k.tier,start_date:k.start,end_date:k.end,plan:k.plan,paid_until:k.paid_until,units_count:k.units,amount:k.amount}));
+    const {data,error}=await sb.functions.invoke("admin-create-user",{body:{username:user.username,password:user.password,full_name:user.name,role:"client",client_id:row.id}});
+    if(error||data?.error){await loadAll();throw new Error("اتسجل العميل والعقد، بس حساب الدخول ماتعملش: "+(data?.error||error.message))}
+    LASTPW[user.username]=user.password;await loadAll();return DB.client(row.id)},
+  async addUnit(u){chk(await sb.from("units").insert({client_id:u.client_id,code:u.code,type:u.type,place:u.place,brand:u.brand}));await loadAll()},
+  async changePassword(pw){const {error}=await sb.auth.updateUser({password:pw});if(error)throw error},
+  reset(){}
+});
+async function whoami(id){const pr=chk(await sb.from("profiles").select("*").eq("user_id",id).maybeSingle());if(!pr)return null;
+  await loadAll();return {username:pr.username,role:pr.role,client_id:pr.client_id,name:pr.full_name||pr.username}}
+async function act(promise,okMsg){try{const r=await promise;if(okMsg)toast(okMsg);render();return r}catch(e){toast(e.message||"حصلت مشكلة، جرب تاني");return null}}
+
+/* ---------- session & routing ---------- */
+let ME=null;
+function setMe(u){ME=u;if(LIVE)return;if(u)store.set("cp_me",u.username);else store.del("cp_me")}
+function restore(){const n=store.get("cp_me");if(n)ME=D.users.find(u=>u.username===n)||null}
+const go=h=>{location.hash=h};
+window.addEventListener("hashchange",render);
+
+function shell(title,subtitle,body,navItems){
+  const h=location.hash||"#/";
+  return `<header class="top">${LOGO}<div><b>${esc(title)}</b><small>${esc(subtitle)}</small></div><div class="sp"></div><button onclick="go('#/password')">كلمة المرور</button> <button onclick="logout()">خروج</button></header>
+  ${LIVE?"":'<div class="demo">نسخة تجريبية: البيانات هنا وهمية ومحفوظة في جهازك بس</div>'}
+  <main>${body}</main>
+  <nav class="bottom">${navItems.map(([href,ic,t])=>`<a href="${href}" class="${h===href||h.startsWith(href+"/")?"on":""}"><i>${ic}</i>${t}</a>`).join("")}</nav>`;
+}
+function logout(){if(LIVE)sb.auth.signOut();setMe(null);go("#/login")}
+
+/* ---------- login ---------- */
+function vLogin(){
+  return `<div class="login"><div class="brand">${LOGO_C}<h1>بوابة عملاء كول بوينت</h1><p class="sub">تابع عقد الصيانة ومكيفاتك وتقارير الزيارات</p></div>
+  <div class="card"><form onsubmit="doLogin(event)">
+   <label for="lu">اسم المستخدم</label><input id="lu" class="ltr" autocomplete="username" autocapitalize="off">
+   <label for="lp">كلمة المرور</label><input id="lp" type="password" class="ltr" autocomplete="current-password">
+   <div class="err" id="lerr"></div>
+   <button class="btn full">دخول</button></form>
+   <p class="sub" style="margin-top:10px;text-align:center">نسيت كلمة المرور؟ كلمنا واتساب <a href="https://wa.me/${WA}" target="_blank" rel="noopener">${CENTER_PHONE}</a></p></div>
+  ${SHOW_TEST_ACCOUNTS?`<div class="demoacc"><b>حسابات التجربة</b> (كلمة المرور ${LIVE?"123456":"1234"} للكل):<br>
+   <button class="btn sm ghost" onclick="demo('demo')">العميل: demo</button>
+   <button class="btn sm ghost" onclick="demo('tech1')">الفني: tech1</button>
+   <button class="btn sm ghost" onclick="demo('admin')">الإدارة: admin</button>
+   ${LIVE?"":`<div style="margin-top:8px"><button class="back" onclick="DB.reset();toast('رجعت البيانات التجريبية لأولها')">إعادة البيانات التجريبية</button></div>`}</div>`:""}</div>`;
+}
+function demo(u){$("#lu").value=u;$("#lp").value=LIVE?"123456":"1234"}
+async function doLogin(e){e.preventDefault();const b=e.target.querySelector("button");b.disabled=true;$("#lerr").textContent="";
+  let u=null;try{u=await DB.login($("#lu").value,$("#lp").value)}catch(err){}b.disabled=false;
+  if(!u){$("#lerr").textContent="اسم المستخدم أو كلمة المرور غلط";return}
+  setMe(u);go(u.role==="client"?"#/home":u.role==="tech"?"#/t/jobs":"#/a/dash")}
+
+/* ---------- client views ---------- */
+const CNAV=[["#/home","🏠","الرئيسية"],["#/units","❄️","أجهزتي"],["#/requests","🛠️","طلباتي"],["#/reports","📋","التقارير"]];
+function contractCard(k,showAll){
+  const T=TIERS[k.tier],total=daysBetween(k.start,k.end),left=Math.max(0,daysBetween(today(),k.end)),done=Math.min(100,Math.round((total-left)/total*100));
+  const paidOk=k.paid_until>=today();
+  return `<div class="card"><h2>عقد الصيانة</h2>
+   <div class="row" style="align-items:center"><div><b style="font-size:18px">الباقة ${esc(T.name)}</b><div class="sub" style="margin:0">رقم العقد ${esc(k.no)}</div></div><div style="flex:none">${left>30?pill(["ساري","p-ok"]):left>0?pill(["قرب ينتهي","p-warn"]):pill(["منتهي","p-bad"])}</div></div>
+   <div class="bar"><i style="width:${done}%"></i></div>
+   <div class="row sub" style="margin:0"><span>بدأ ${fd(k.start)}</span><span style="text-align:left">ينتهي ${fd(k.end)}</span></div>
+   <p style="margin:6px 0 0;font-weight:700">باقي ${left} يوم على نهاية العقد</p>
+   ${showAll?`<hr style="border:0;border-top:1px solid var(--line);margin:12px 0"><dl class="kv">
+     <dt>عدد الوحدات</dt><dd>${k.units}</dd>
+     <dt>الزيارات الدورية</dt><dd>${T.visits} بالسنة</dd>
+     <dt>الغسيل العميق</dt><dd>${T.deep} بالسنة</dd>
+     <dt>الاستجابة للأعطال</dt><dd>${esc(T.resp)}</dd>
+     <dt>الأعطال الطارئة</dt><dd>${esc(T.fee)}</dd>
+     <dt>طريقة الدفع</dt><dd>${esc(PLANS[k.plan])}</dd>
+     <dt>قيمة العقد</dt><dd>${k.amount.toLocaleString("en")} ريال</dd>
+     <dt>مدفوع لحد</dt><dd>${fd(k.paid_until)} ${paidOk?pill(["منتظم","p-ok"]):pill(["متأخر","p-bad"])}</dd>
+     <dt>ضمان الإصلاح</dt><dd>30 يوم</dd></dl>`:`<div class="btns"><a class="btn sm ghost" href="#/contract" style="text-decoration:none">تفاصيل العقد</a></div>`}
+  </div>`;
+}
+function vHome(){
+  const c=DB.client(ME.client_id),k=DB.contract(c.id),us=DB.units(c.id),rq=DB.requests(c.id),rp=DB.reports(c.id);
+  const open=rq.filter(r=>["new","scheduled","progress"].includes(r.status));
+  const next=rp.find(r=>r.next&&r.next>=today());
+  const bad=us.filter(u=>u.status!=="ok").length;
+  return shell("أهلًا "+ME.name,c.name,`
+   <h1>${esc(c.name)}</h1><p class="sub">${esc(c.branch||c.city)}</p>
+   <div class="grid">
+    <div class="stat"><b>${us.length}</b><span>جهاز في العقد</span></div>
+    <div class="stat"><b style="color:${bad?"var(--warn)":"var(--ok)"}">${bad}</b><span>يحتاج متابعة أو عطلان</span></div>
+    <div class="stat"><b>${open.length}</b><span>طلب مفتوح</span></div>
+    <div class="stat"><b style="font-size:17px;padding:5px 0">${next?fd(next.next):"—"}</b><span>الزيارة الدورية الجاية</span></div>
+   </div>
+   ${contractCard(k,false)}
+   <button class="btn full" onclick="go('#/requests/new')">🛠️ ارفع طلب صيانة</button>
+   ${open.length?`<div class="card"><h2>طلباتك المفتوحة</h2><ul class="list">${open.map(reqRow).join("")}</ul></div>`:""}
+   <div class="card"><h2>آخر تقرير زيارة</h2>${rp[0]?`<ul class="list">${repRow(rp[0])}</ul>`:`<div class="empty">لسه مفيش تقارير</div>`}</div>
+  `,CNAV);
+}
+function vContract(){const c=DB.client(ME.client_id);return shell("العقد",c.name,`<button class="back" onclick="history.back()">‹ رجوع</button>${contractCard(DB.contract(c.id),true)}
+  <div class="card"><h2>للتجديد أو أي سؤال عن العقد</h2><a class="btn wa" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("السلام عليكم، بخصوص عقد الصيانة "+DB.contract(c.id).no)}">كلمنا واتساب</a></div>`,CNAV)}
+function unitIcon(t){return t.includes("ثلاجة")||t.includes("فريزر")||t.includes("غرفة")?"🧊":"❄️"}
+function vUnits(){
+  const c=DB.client(ME.client_id),us=DB.units(c.id);
+  return shell("أجهزتي",c.name,`<h1>أجهزتي (${us.length})</h1><p class="sub">حالة كل جهاز حسب آخر زيارة</p>
+   <div class="card"><ul class="list">${us.map(u=>`<li class="click" onclick="go('#/units/${u.id}')"><div class="unit-ic">${unitIcon(u.type)}</div><div class="grow"><b>${esc(u.code)} · ${esc(u.type)}</b><small>${esc(u.place)} · آخر خدمة ${u.last?fd(u.last):"—"}</small></div>${pill(UNIT_ST[u.status])}</li>`).join("")}</ul></div>`,CNAV);
+}
+function vUnit(id){
+  const u=DB.unit(id);if(!u||(ME.role==="client"&&u.client_id!==ME.client_id))return vNotFound();
+  const reps=DB.reports(u.client_id).filter(r=>r.units.some(x=>x[0]===id));
+  const reqs=DB.requests(u.client_id).filter(r=>r.unit_id===id);
+  return shell(u.code,u.type,`<button class="back" onclick="history.back()">‹ رجوع</button>
+   <div class="card"><div class="row" style="align-items:center"><div class="unit-ic" style="flex:none">${unitIcon(u.type)}</div><div><h3>${esc(u.code)} · ${esc(u.type)}</h3><div class="sub" style="margin:0">${esc(u.place)}</div></div><div style="flex:none">${pill(UNIT_ST[u.status])}</div></div>
+   <dl class="kv" style="margin-top:12px"><dt>الماركة والقدرة</dt><dd>${esc(u.brand)}</dd><dt>آخر خدمة</dt><dd>${u.last?fdd(u.last):"—"}</dd></dl>
+   ${ME.role==="client"?`<div class="btns"><button class="btn sm" onclick="go('#/requests/new?unit=${u.id}')">ارفع طلب للجهاز ده</button></div>`:""}</div>
+   <div class="card"><h2>سجل الزيارات</h2>${reps.length?`<ul class="list">${reps.map(repRow).join("")}</ul>`:`<div class="empty">مفيش زيارات لسه</div>`}</div>
+   <div class="card"><h2>الطلبات</h2>${reqs.length?`<ul class="list">${reqs.map(reqRow).join("")}</ul>`:`<div class="empty">مفيش طلبات</div>`}</div>`,ME.role==="client"?CNAV:ME.role==="tech"?TNAV:ANAV);
+}
+function reqRow(r){const u=DB.unit(r.unit_id);return `<li class="click" onclick="go('#/req/${r.id}')"><div class="grow"><b>${esc(r.kind)}</b><small>${esc(r.no)} · ${u?esc(u.code+" "+u.place):"عام"} · ${fd(r.created)}${r.urgency==="urgent"?" · مستعجل":""}</small></div>${pill(REQ_ST[r.status])}</li>`}
+function repRow(p){return `<li class="click" onclick="go('#/report/${p.id}')"><div class="unit-ic">📋</div><div class="grow"><b>${esc(p.vtype)}</b><small>${fdd(p.date)} · ${esc(p.tech)} · ${p.units.length} جهاز</small></div><span class="pill p-info">${esc(p.no)}</span></li>`}
+function vRequests(){
+  const c=DB.client(ME.client_id),rq=DB.requests(c.id);
+  return shell("طلباتي",c.name,`<h1>طلبات الصيانة</h1><button class="btn full" onclick="go('#/requests/new')">+ طلب جديد</button>
+   <div class="card">${rq.length?`<ul class="list">${rq.map(reqRow).join("")}</ul>`:`<div class="empty">مفيش طلبات</div>`}</div>`,CNAV);
+}
+function vNewReq(){
+  const c=DB.client(ME.client_id),us=DB.units(c.id),pre=new URLSearchParams(location.hash.split("?")[1]||"").get("unit");
+  return shell("طلب جديد",c.name,`<button class="back" onclick="history.back()">‹ رجوع</button>
+   <div class="card"><h2>ارفع طلب صيانة</h2><form onsubmit="submitReq(event)">
+    <label for="ru">الجهاز</label><select id="ru"><option value="">عام / أكثر من جهاز</option>${us.map(u=>`<option value="${u.id}" ${u.id===pre?"selected":""}>${esc(u.code+" · "+u.type+" · "+u.place)}</option>`).join("")}</select>
+    <label>المشكلة</label><div class="chips">${REQ_KINDS.map((k,i)=>`<label><input type="radio" name="rk" value="${esc(k)}" ${i===0?"checked":""}>${esc(k)}</label>`).join("")}</div>
+    <label>الأولوية</label><div class="chips"><label><input type="radio" name="rg" value="normal" checked>عادي</label><label><input type="radio" name="rg" value="urgent">مستعجل</label></div>
+    <label for="rd">تفاصيل <span class="opt">(اختياري)</span></label><textarea id="rd" placeholder="اكتب اللي لاحظته، مثلًا: بيطلع هوا حار من الصبح"></textarea>
+    <label for="rt">وقت مناسب للزيارة <span class="opt">(اختياري)</span></label><input id="rt" placeholder="مثلًا: بعد العصر">
+    <div class="btns"><button class="btn full">إرسال الطلب</button></div></form></div>
+   <p class="sub">حسب باقتك (${esc(TIERS[DB.contract(c.id).tier].name)}): الاستجابة ${esc(TIERS[DB.contract(c.id).tier].resp)}.</p>`,CNAV);
+}
+async function submitReq(e){e.preventDefault();e.target.querySelector("button").disabled=true;const r=await act(DB.addRequest({client_id:ME.client_id,unit_id:$("#ru").value||null,kind:document.querySelector("input[name=rk]:checked").value,urgency:document.querySelector("input[name=rg]:checked").value,desc:$("#rd").value.trim(),pref:$("#rt").value.trim(),tech:"",scheduled:""}));
+  if(r){toast("وصلنا طلبك "+r.no+" وهنكلمك نحدد الموعد");go("#/req/"+r.id)}}
+function vReq(id){
+  const r=DB.request(id);if(!r||(ME.role==="client"&&r.client_id!==ME.client_id))return vNotFound();
+  const u=DB.unit(r.unit_id),c=DB.client(r.client_id),rep=D.reports.find(p=>p.request_id===r.id);
+  const admin=ME.role==="admin",tech=ME.role==="tech";
+  return shell("طلب "+r.no,c.name,`<button class="back" onclick="history.back()">‹ رجوع</button>
+   <div class="card"><div class="row" style="align-items:center"><h3>${esc(r.kind)}</h3><div style="flex:none">${pill(REQ_ST[r.status])}</div></div>
+   <dl class="kv" style="margin-top:8px"><dt>رقم الطلب</dt><dd>${esc(r.no)}</dd>${admin||tech?`<dt>العميل</dt><dd>${esc(c.name)}</dd>`:""}<dt>الجهاز</dt><dd>${u?esc(u.code+" · "+u.type+" · "+u.place):"عام"}</dd>
+   <dt>الأولوية</dt><dd>${r.urgency==="urgent"?"مستعجل":"عادي"}</dd>${r.desc?`<dt>التفاصيل</dt><dd>${esc(r.desc)}</dd>`:""}${r.pref?`<dt>وقت مناسب</dt><dd>${esc(r.pref)}</dd>`:""}
+   ${r.scheduled?`<dt>الموعد</dt><dd>${fdd(r.scheduled)}</dd>`:""}${r.tech?`<dt>الفني</dt><dd>${esc(r.tech)}</dd>`:""}</dl></div>
+   <div class="card"><h2>متابعة الطلب</h2><div class="tl">${r.log.map((l,i)=>`<div class="${i===r.log.length-1?"on":""}">${esc(l[1])}<br><small>${fd(l[0])}</small></div>`).join("")}</div>
+   ${rep?`<button class="btn sm ghost" onclick="go('#/report/${rep.id}')">شوف تقرير الزيارة ${esc(rep.no)}</button>`:""}</div>
+   ${admin&&r.status!=="done"&&r.status!=="cancelled"?`<div class="card"><h2>تحديد موعد وفني</h2><div class="row"><div><label for="sd">الموعد</label><input id="sd" type="date" value="${r.scheduled||today()}"></div><div><label for="st">الفني</label><select id="st">${D.users.filter(x=>x.role==="tech").map(t=>`<option ${t.name===r.tech?"selected":""}>${esc(t.name)}</option>`).join("")}</select></div></div>
+     <div class="btns"><button class="btn sm" onclick="schedule('${r.id}')">حفظ الموعد</button><button class="btn sm ghost" onclick="act(DB.setReq('${r.id}',{status:'cancelled'},'تم إلغاء الطلب'))">إلغاء الطلب</button></div></div>`:""}
+   ${tech&&r.status!=="done"?`<div class="btns">${r.status!=="progress"?`<button class="btn sm ghost" onclick="act(DB.setReq('${r.id}',{status:'progress'},'الفني في الطريق'))">أنا في الطريق</button>`:""}<button class="btn sm" onclick="go('#/t/report?req=${r.id}')">اكتب تقرير الزيارة</button></div>`:""}
+  `,admin?ANAV:tech?TNAV:CNAV);
+}
+function schedule(id){const d=$("#sd").value,t=$("#st").value;act(DB.setReq(id,{status:"scheduled",scheduled:d,tech:t},"تم تحديد موعد: "+fdd(d)+" مع "+t),"اتحفظ الموعد")}
+function vReports(){
+  const c=DB.client(ME.client_id),rp=DB.reports(c.id);
+  return shell("التقارير",c.name,`<h1>تقارير الزيارات (${rp.length})</h1><p class="sub">كل زيارة ليها تقرير بالأجهزة والشغل اللي اتعمل</p>
+   <div class="card">${rp.length?`<ul class="list">${rp.map(repRow).join("")}</ul>`:`<div class="empty">لسه مفيش تقارير</div>`}</div>`,CNAV);
+}
+function reportText(p){
+  const c=DB.client(p.client_id),L=[];
+  L.push("*تقرير زيارة | "+CENTER+"*","رقم التقرير: \u200E"+p.no+"\u200E","","*العميل:* "+c.name,"*التاريخ:* "+fdd(p.date),"*الفني:* "+p.tech,"*نوع الزيارة:* "+p.vtype);
+  L.push("","*الأجهزة:*");p.units.forEach(([id,st])=>{const u=DB.unit(id);L.push("• "+(u?u.code+" "+u.type+" ("+u.place+")":"جهاز")+": "+UNIT_ST[st][0])});
+  if(p.work.length){L.push("","*الأعمال المنفذة:*");p.work.forEach(w=>L.push("• "+w))}
+  if(p.parts)L.push("","*القطع المستبدلة:* "+p.parts);
+  if(p.notes)L.push("","*ملاحظات وتوصيات:* "+p.notes);
+  if(p.next)L.push("*الزيارة القادمة:* "+fdd(p.next));
+  L.push("","التقرير محفوظ في بوابة العملاء.",CENTER_PHONE+" (اتصال وواتساب)");return L.join("\n");
+}
+function vReport(id){
+  const p=DB.report(id);if(!p||(ME.role==="client"&&p.client_id!==ME.client_id))return vNotFound();
+  const c=DB.client(p.client_id);
+  return shell("تقرير "+p.no,c.name,`<button class="back" onclick="history.back()">‹ رجوع</button>
+   <div class="card"><div class="row" style="align-items:center"><div><h3>${esc(p.vtype)}</h3><div class="sub" style="margin:0">${fdd(p.date)} · ${esc(p.tech)}</div></div><div style="flex:none"><span class="pill p-info">${esc(p.no)}</span></div></div></div>
+   <div class="card"><h2>حالة الأجهزة بعد الزيارة</h2><ul class="list">${p.units.map(([uid_,st])=>{const u=DB.unit(uid_);return `<li><div class="unit-ic">${u?unitIcon(u.type):"❄️"}</div><div class="grow"><b>${u?esc(u.code+" · "+u.type):"جهاز"}</b><small>${u?esc(u.place):""}</small></div>${pill(UNIT_ST[st])}</li>`}).join("")}</ul></div>
+   ${p.work.length?`<div class="card"><h2>الشغل اللي اتعمل</h2><ul style="margin:0;padding-right:20px">${p.work.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:""}
+   ${p.parts?`<div class="card"><h2>القطع المستبدلة</h2><div class="rep">${esc(p.parts)}</div></div>`:""}
+   ${p.notes?`<div class="card"><h2>ملاحظات وتوصيات الفني</h2><div class="rep">${esc(p.notes)}</div></div>`:""}
+   ${p.next?`<div class="card"><h2>الزيارة الجاية</h2><b>${fdd(p.next)}</b></div>`:""}
+   ${ME.role==="client"?`<div class="btns"><button class="btn sm ghost" onclick="go('#/requests/new')">عندي ملاحظة على الزيارة</button></div>`:`<div class="btns"><a class="btn sm wa" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${intl(c.phone)||""}?text=${encodeURIComponent(reportText(p))}">ابعته للعميل واتساب</a></div>`}`,
+   ME.role==="client"?CNAV:ME.role==="tech"?TNAV:ANAV);
+}
+function intl(raw){let p=(raw||"").replace(/\D/g,"");if(p.startsWith("966"))p=p.slice(3);if(p.startsWith("0"))p=p.slice(1);return /^5\d{8}$/.test(p)?"966"+p:null}
+
+/* ---------- technician views ---------- */
+const TNAV=[["#/t/jobs","📅","شغلي"],["#/t/report","📝","تقرير جديد"],["#/t/clients","🏢","العملاء"]];
+function vJobs(){
+  const mine=D.requests.filter(r=>r.tech===ME.name&&["scheduled","progress"].includes(r.status)).sort((a,b)=>(a.scheduled||"").localeCompare(b.scheduled||""));
+  const due=D.reports.filter(p=>p.next&&p.next<=addDays(today(),7)&&p.next>=addDays(today(),-7)&&!D.reports.some(q=>q.client_id===p.client_id&&q.date>p.date));
+  return shell("شغلي",ME.name,`<h1>المواعيد والطلبات</h1><p class="sub">${fdd(today())}</p>
+   <div class="card"><h2>طلبات أعطال متسجلة عليك</h2>${mine.length?`<ul class="list">${mine.map(r=>{const c=DB.client(r.client_id);return `<li class="click" onclick="go('#/req/${r.id}')"><div class="grow"><b>${esc(c.name)}</b><small>${esc(r.kind)} · ${r.scheduled?fdd(r.scheduled):""}${r.urgency==="urgent"?" · مستعجل":""}</small></div>${pill(REQ_ST[r.status])}</li>`}).join("")}</ul>`:`<div class="empty">مفيش طلبات عليك دلوقتي</div>`}</div>
+   <div class="card"><h2>زيارات دورية قربت</h2>${due.length?`<ul class="list">${due.map(p=>{const c=DB.client(p.client_id);return `<li class="click" onclick="go('#/t/report?client=${c.id}')"><div class="grow"><b>${esc(c.name)}</b><small>موعدها ${fdd(p.next)}</small></div><span class="pill p-info">اكتب التقرير</span></li>`}).join("")}</ul>`:`<div class="empty">مفيش زيارات دورية الأسبوع ده</div>`}</div>`,TNAV);
+}
+function vTClients(){return shell("العملاء",ME.name,`<h1>عملاء العقود</h1><div class="card"><ul class="list">${D.clients.map(c=>`<li class="click" onclick="go('#/t/report?client=${c.id}')"><div class="grow"><b>${esc(c.name)}</b><small>${esc(c.branch||c.city)} · ${DB.units(c.id).length} جهاز</small></div><span class="pill p-info">تقرير</span></li>`).join("")}</ul></div>`,ME.role==="admin"?ANAV:TNAV)}
+function vTReport(){
+  const q=new URLSearchParams(location.hash.split("?")[1]||""),req=q.get("req")?DB.request(q.get("req")):null,cid=req?req.client_id:(q.get("client")||D.clients[0]?.id);
+  const c=DB.client(cid);if(!c)return vNotFound();const us=DB.units(c.id);
+  return shell("تقرير زيارة",ME.name,`<div class="card"><h2>العميل</h2><select id="tc" onchange="go('#/t/report?client='+this.value)" ${req?"disabled":""}>${D.clients.map(x=>`<option value="${x.id}" ${x.id===c.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select>
+    ${req?`<p class="sub" style="margin:8px 0 0">التقرير ده هيقفل الطلب ${esc(req.no)}: ${esc(req.kind)}</p>`:""}</div>
+   <form onsubmit="submitRep(event,'${c.id}','${req?req.id:""}')">
+   <div class="card"><h2>الزيارة</h2><label for="td">التاريخ</label><input id="td" type="date" value="${today()}">
+    <label>نوع الزيارة</label><div class="chips">${["زيارة صيانة دورية (عقد)","تصليح عطل","غسيل عميق","كشف وفحص"].map((v,i)=>`<label><input type="radio" name="tv" value="${v}" ${(req?i===1:i===0)?"checked":""}>${v}</label>`).join("")}</div></div>
+   <div class="card"><h2>حالة كل جهاز بعد الزيارة</h2><p class="sub">شيل العلامة من الجهاز اللي ماشتغلتش عليه</p>
+    ${us.map(u=>`<div class="unitrow"><input type="checkbox" class="tu" value="${u.id}" style="width:auto" ${!req||!req.unit_id||req.unit_id===u.id?"checked":""}><span style="flex:3;font-size:14px"><b>${esc(u.code)}</b> ${esc(u.type)}<br><small style="color:var(--muted)">${esc(u.place)}</small></span><select class="st" data-u="${u.id}">${Object.entries(UNIT_ST).map(([k,v])=>`<option value="${k}" ${k===u.status&&k!=="down"?"selected":""}>${v[0]}</option>`).join("")}</select></div>`).join("")}</div>
+   <div class="card"><h2>الشغل اللي اتعمل</h2><div class="chips">${WORK.map(w=>`<label><input type="checkbox" class="tw" value="${w}">${w}</label>`).join("")}</div>
+    <label for="tp">القطع اللي اتغيرت <span class="opt">(اختياري)</span></label><textarea id="tp" placeholder="مثال: كابستر 35 مايكرو للمكيف M-04"></textarea>
+    <label for="tn">ملاحظات وتوصيات للعميل <span class="opt">(اختياري)</span></label><textarea id="tn"></textarea>
+    <label for="tx">موعد الزيارة الجاية <span class="opt">(اختياري)</span></label><input id="tx" type="date"></div>
+   <div class="btns"><button class="btn full">حفظ التقرير في البوابة</button></div>
+   <p class="sub">بعد الحفظ هيظهر للعميل فورًا، وتقدر تبعته له واتساب كمان.</p></form>`,ME.role==="admin"?ANAV:TNAV);
+}
+async function submitRep(e,cid,reqId){e.preventDefault();
+  const units=[...document.querySelectorAll(".tu:checked")].map(i=>[i.value,document.querySelector(`.st[data-u="${i.value}"]`).value]);
+  if(!units.length){toast("اختار جهاز واحد على الأقل");return}
+  e.target.querySelector("button").disabled=true;
+  const p=await act(DB.addReport({client_id:cid,request_id:reqId||null,date:$("#td").value||today(),tech:ME.name,vtype:document.querySelector("input[name=tv]:checked").value,units,work:[...document.querySelectorAll(".tw:checked")].map(i=>i.value),parts:$("#tp").value.trim(),notes:$("#tn").value.trim(),next:$("#tx").value}));
+  if(p){toast("اتحفظ التقرير "+p.no+" وظهر للعميل");go("#/report/"+p.id)}else e.target.querySelector("button").disabled=false}
+
+/* ---------- admin views ---------- */
+const ANAV=[["#/a/dash","📊","الملخص"],["#/a/clients","🏢","العملاء"],["#/a/requests","🛠️","الطلبات"],["#/a/reports","📋","التقارير"]];
+function vDash(){
+  const open=D.requests.filter(r=>["new","scheduled","progress"].includes(r.status)),nw=open.filter(r=>r.status==="new");
+  const ending=D.contracts.filter(k=>daysBetween(today(),k.end)<=60);
+  const late=D.contracts.filter(k=>k.paid_until<today());
+  const yearly=D.contracts.reduce((s,k)=>s+k.amount,0);
+  return shell("لوحة الإدارة",ME.name,`<h1>الملخص</h1>
+   <div class="grid"><div class="stat"><b>${D.clients.length}</b><span>عميل عقد</span></div><div class="stat"><b>${yearly.toLocaleString("en")}</b><span>ريال قيمة العقود بالسنة</span></div>
+   <div class="stat"><b style="color:${nw.length?"var(--bad)":"var(--ok)"}">${nw.length}</b><span>طلب جديد محتاج موعد</span></div><div class="stat"><b>${open.length}</b><span>طلب مفتوح</span></div></div>
+   <div class="card"><h2>طلبات جديدة</h2>${nw.length?`<ul class="list">${nw.map(r=>{const c=DB.client(r.client_id);return `<li class="click" onclick="go('#/req/${r.id}')"><div class="grow"><b>${esc(c.name)}</b><small>${esc(r.kind)} · ${fd(r.created)}${r.urgency==="urgent"?" · مستعجل":""}</small></div>${pill(REQ_ST[r.status])}</li>`}).join("")}</ul>`:`<div class="empty">مفيش طلبات جديدة. جرّب تدخل بحساب العميل وترفع طلب.</div>`}</div>
+   <div class="card"><h2>عقود قربت تنتهي (60 يوم)</h2>${ending.length?`<ul class="list">${ending.map(k=>`<li><div class="grow"><b>${esc(DB.client(k.client_id).name)}</b><small>ينتهي ${fd(k.end)}</small></div></li>`).join("")}</ul>`:`<div class="empty">مفيش</div>`}</div>
+   <div class="card"><h2>دفعات متأخرة</h2>${late.length?`<ul class="list">${late.map(k=>`<li><div class="grow"><b>${esc(DB.client(k.client_id).name)}</b><small>مدفوع لحد ${fd(k.paid_until)}، الزيارات تقف من تاريخ الاستحقاق</small></div>${pill(["متأخر","p-bad"])}</li>`).join("")}</ul>`:`<div class="empty">كل العملاء منتظمين</div>`}</div>`,ANAV);
+}
+function vAClients(){
+  return shell("العملاء",ME.name,`<h1>عملاء العقود</h1><button class="btn full" onclick="go('#/a/new')">+ عميل وعقد جديد</button>
+   <div class="card"><ul class="list">${D.clients.map(c=>{const k=DB.contract(c.id);return `<li class="click" onclick="go('#/a/client/${c.id}')"><div class="grow"><b>${esc(c.name)}</b><small>الباقة ${esc(TIERS[k.tier].name)} · ينتهي ${fd(k.end)} · ${DB.units(c.id).length} جهاز</small></div><span class="pill p-info">${esc(D.users.find(u=>u.client_id===c.id)?.username||"")}</span></li>`}).join("")}</ul></div>`,ANAV);
+}
+function vAClient(id){
+  const c=DB.client(id);if(!c)return vNotFound();const k=DB.contract(id),us=DB.units(id),acc=D.users.find(u=>u.client_id===id);
+  return shell(c.name,"ملف العميل",`<button class="back" onclick="go('#/a/clients')">‹ العملاء</button>
+   <div class="card"><h2>بيانات العميل</h2><dl class="kv"><dt>المنشأة</dt><dd>${esc(c.name)}</dd><dt>الموقّع على العقد</dt><dd>${esc(c.signer)}</dd><dt>الجوال</dt><dd class="ltr">${esc(c.phone)}</dd><dt>الموقع</dt><dd>${esc(c.branch||c.city)}</dd>
+   <dt>دخول البوابة</dt><dd>${acc?`<span class="ltr">${esc(acc.username)}</span>`:"—"}</dd></dl>
+   ${acc?`<div class="btns"><a class="btn sm wa" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${intl(c.phone)||""}?text=${encodeURIComponent("أهلًا "+c.signer+"، ده حسابك في بوابة عملاء كول بوينت لمتابعة عقد الصيانة والتقارير:\nاسم المستخدم: "+acc.username+(acc.password||LASTPW[acc.username]?"\nكلمة المرور: "+(acc.password||LASTPW[acc.username]):"")+"\n"+(LIVE?location.origin+location.pathname:"(الرابط هيتبعت بعد التشغيل)"))}">ابعت بيانات الدخول واتساب</a></div>`:""}</div>
+   ${contractCard(k,true)}
+   <div class="card"><h2>الأجهزة (${us.length})</h2><ul class="list">${us.map(u=>`<li class="click" onclick="go('#/units/${u.id}')"><div class="unit-ic">${unitIcon(u.type)}</div><div class="grow"><b>${esc(u.code)} · ${esc(u.type)}</b><small>${esc(u.place)}</small></div>${pill(UNIT_ST[u.status])}</li>`).join("")}</ul>
+    <form class="row" style="margin-top:10px;flex-wrap:wrap" onsubmit="addUnitF(event,'${id}')"><input id="nuc" placeholder="الكود مثل M-07" style="flex:1 1 100px"><select id="nut" style="flex:2 1 150px">${UNIT_TYPES.map(t=>`<option>${t}</option>`).join("")}</select><input id="nup" placeholder="المكان" style="flex:2 1 120px"><input id="nub" placeholder="الماركة والقدرة" style="flex:2 1 120px"><button class="btn sm" style="flex:0 0 auto">+ إضافة</button></form></div>
+   <div class="card"><h2>الطلبات</h2>${DB.requests(id).length?`<ul class="list">${DB.requests(id).map(reqRow).join("")}</ul>`:`<div class="empty">مفيش</div>`}</div>
+   <div class="card"><h2>التقارير</h2>${DB.reports(id).length?`<ul class="list">${DB.reports(id).map(repRow).join("")}</ul>`:`<div class="empty">مفيش</div>`}</div>`,ANAV);
+}
+function addUnitF(e,cid){e.preventDefault();const code=$("#nuc").value.trim();if(!code){toast("اكتب كود الجهاز");return}act(DB.addUnit({client_id:cid,code,type:$("#nut").value,place:$("#nup").value.trim(),brand:$("#nub").value.trim()||"—"}),"اتضاف الجهاز")}
+function vANew(){
+  return shell("عميل جديد",ME.name,`<button class="back" onclick="history.back()">‹ رجوع</button><form onsubmit="addClientF(event)">
+   <div class="card"><h2>العميل</h2><label for="n1">اسم المنشأة</label><input id="n1" required><label for="n2">اسم الموقّع على العقد</label><input id="n2" required>
+    <label for="n3">جوال واتساب</label><input id="n3" class="ltr" placeholder="05XXXXXXXX" required><label for="n4">الموقع أو الفرع</label><input id="n4" placeholder="مثال: صامطة، حي ..."></div>
+   <div class="card"><h2>العقد</h2><label>الباقة</label><div class="chips">${Object.entries(TIERS).map(([k,v],i)=>`<label><input type="radio" name="nt" value="${k}" ${i===1?"checked":""}>${v.name}</label>`).join("")}</div>
+    <div class="row"><div><label for="n5">بداية العقد</label><input id="n5" type="date" value="${today()}"></div><div><label for="n6">عدد الوحدات</label><input id="n6" type="number" min="1" value="3"></div></div>
+    <div class="row"><div><label for="n7">قيمة العقد بالسنة (ريال)</label><input id="n7" type="number" min="0" value="1500"></div><div><label for="n8">طريقة الدفع</label><select id="n8">${Object.entries(PLANS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div></div></div>
+   <div class="card"><h2>دخول البوابة</h2><div class="row"><div><label for="n9">اسم المستخدم</label><input id="n9" class="ltr" required autocapitalize="off"></div><div><label for="n10">كلمة المرور</label><input id="n10" class="ltr" required value="${Math.random().toString().slice(2,8)}" minlength="6"></div></div>
+    <p class="sub" style="margin:8px 0 0">في النسخة الحقيقية العميل يقدر يغير كلمة المرور بعد أول دخول.</p></div>
+   <button class="btn full">حفظ العميل والعقد</button></form>`,ANAV);
+}
+async function addClientF(e){e.preventDefault();const user=$("#n9").value.trim().toLowerCase();if(!/^[a-z0-9._-]{3,30}$/.test(user)){toast("اسم المستخدم حروف إنجليزي وأرقام بس، 3 حروف على الأقل");return}
+  if($("#n10").value.trim().length<6){toast("كلمة المرور 6 حروف أو أرقام على الأقل");return}
+  if(D.users.some(u=>u.username===user)){toast("اسم المستخدم ده مستخدم قبل كده");return}
+  const start=$("#n5").value||today(),plan=$("#n8").value;
+  e.target.querySelector("button.full").disabled=true;
+  const c=await act(DB.addClient({name:$("#n1").value.trim(),signer:$("#n2").value.trim(),phone:$("#n3").value.trim(),city:"",branch:$("#n4").value.trim()},
+   {no:"CP-K-"+start.slice(0,4)+"-"+pad(D.contracts.length+1).padStart(3,"0"),tier:document.querySelector("input[name=nt]:checked").value,start,end:addDays(start,364),plan,paid_until:addDays(start,plan==="annual"?364:plan==="quarterly"?90:30),units:+$("#n6").value||1,amount:+$("#n7").value||0},
+   {username:user,password:$("#n10").value.trim(),name:$("#n2").value.trim()}));
+  if(c){toast("اتسجل العميل، ضيف أجهزته");go("#/a/client/"+c.id)}else e.target.querySelector("button.full").disabled=false}
+function vARequests(){const rq=DB.requests();return shell("الطلبات",ME.name,`<h1>كل الطلبات</h1><div class="card">${rq.length?`<ul class="list">${rq.map(r=>{const c=DB.client(r.client_id);return `<li class="click" onclick="go('#/req/${r.id}')"><div class="grow"><b>${esc(c.name)}</b><small>${esc(r.no)} · ${esc(r.kind)} · ${fd(r.created)}${r.tech?" · "+esc(r.tech):""}</small></div>${pill(REQ_ST[r.status])}</li>`}).join("")}</ul>`:`<div class="empty">مفيش</div>`}</div>`,ANAV)}
+function vAReports(){const rp=DB.reports();return shell("التقارير",ME.name,`<h1>كل التقارير</h1><div class="btns" style="margin:0 0 4px"><button class="btn sm" onclick="go('#/t/report')">+ تقرير جديد</button></div><div class="card">${rp.length?`<ul class="list">${rp.map(p=>`<li class="click" onclick="go('#/report/${p.id}')"><div class="grow"><b>${esc(DB.client(p.client_id).name)}</b><small>${esc(p.vtype)} · ${fdd(p.date)} · ${esc(p.tech)}</small></div><span class="pill p-info">${esc(p.no)}</span></li>`).join("")}</ul>`:`<div class="empty">مفيش</div>`}</div>`,ANAV)}
+function vPassword(){return shell("كلمة المرور",ME.name,`<button class="back" onclick="history.back()">‹ رجوع</button><div class="card"><h2>غيّر كلمة المرور</h2><form onsubmit="doPw(event)">
+  <label for="pw1">كلمة المرور الجديدة</label><input id="pw1" type="password" class="ltr" autocomplete="new-password" minlength="6" required>
+  <label for="pw2">اكتبها تاني</label><input id="pw2" type="password" class="ltr" autocomplete="new-password" minlength="6" required>
+  <div class="btns"><button class="btn full">حفظ</button></div></form></div>`,ME.role==="client"?CNAV:ME.role==="tech"?TNAV:ANAV)}
+async function doPw(e){e.preventDefault();const a=$("#pw1").value,b=$("#pw2").value;if(a.length<6){toast("6 حروف أو أرقام على الأقل");return}if(a!==b){toast("الكلمتين مش زي بعض");return}
+  try{await DB.changePassword(a);toast("اتغيرت كلمة المرور");history.back()}catch(err){toast(err.message||"ماتغيرتش، جرب تاني")}}
+function vNotFound(){return `<main><div class="card empty">الصفحة دي مش موجودة أو مش متاحة لحسابك. <a href="#/">رجوع</a></div></main>`}
+
+/* ---------- router ---------- */
+function render(){
+  const h=(location.hash||"#/").split("?")[0],p=h.split("/");
+  if(!ME&&h!=="#/login"){go("#/login");return}
+  let html;
+  if(h==="#/login")html=vLogin();
+  else if(h==="#/"||h==="#")return go(ME.role==="client"?"#/home":ME.role==="tech"?"#/t/jobs":"#/a/dash");
+  else if(h==="#/password")html=vPassword();
+  else if(p[1]==="req")html=vReq(p[2]);
+  else if(p[1]==="report")html=vReport(p[2]);
+  else if(p[1]==="units"&&p[2])html=vUnit(p[2]);
+  else if(ME.role==="client")html={"#/home":vHome,"#/contract":vContract,"#/units":vUnits,"#/requests":vRequests,"#/requests/new":vNewReq,"#/reports":vReports}[h]?.()??vNotFound();
+  else if(ME.role==="tech")html={"#/t/jobs":vJobs,"#/t/report":vTReport,"#/t/clients":vTClients}[h]?.()??vNotFound();
+  else html=({"#/a/dash":vDash,"#/a/clients":vAClients,"#/a/new":vANew,"#/a/requests":vARequests,"#/a/reports":vAReports,"#/t/report":vTReport}[h]?.()??(p[1]==="a"&&p[2]==="client"?vAClient(p[3]):vNotFound()));
+  $("#app").innerHTML=html;scrollTo(0,0);
+}
+async function boot(){
+  if(!LIVE){load();restore();render();return}
+  D={users:[],clients:[],contracts:[],units:[],requests:[],reports:[],seq:{}};
+  try{const {data}=await sb.auth.getSession();if(data.session)ME=await whoami(data.session.user.id)}catch(e){ME=null}
+  render();
+}
+boot();
+</script>
+</body>
+</html>
